@@ -7,7 +7,7 @@ import { Suspense } from "react";
 import { ErrorBoundary } from "react-error-boundary";
 import AgentIdView, { AgentIdViewError, AgentIdViewLoading } from "../../../modules/ui/views/agent-id-view";
 
-export const instant = false;
+//export const instant = false;
 
 interface Props {
   params: Promise<{ agentId: string }>;

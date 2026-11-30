@@ -3,7 +3,7 @@ import { headers } from "next/headers";
 import { auth } from "@/lib/auth";
 import { HomeView } from "../modules/home/ui/views/home-view";
 
-export const instant = false;
+//export const instant = false;
 
 export default async function Page() {
   const session = await auth.api.getSession({

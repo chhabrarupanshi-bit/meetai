@@ -10,7 +10,7 @@ import {
 import { DashboardSidebar } from "../modules/dashboard/ui/components/dashboard-sidebar";
 import DashboardNavbar from "../modules/dashboard/ui/components/dashboard-navbar";
 
-export const instant = false;
+//export const instant = false;
 
 interface Props {
   children: React.ReactNode;

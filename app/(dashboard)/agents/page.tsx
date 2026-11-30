@@ -13,7 +13,7 @@ import { redirect } from 'next/navigation';
 import { SearchParams } from 'nuqs';
 import { loadSearchParams } from '@/app/modules/ui/params';
 
-export const instant = false;
+//export const instant = false;
 
 interface Props{
   searchParams : Promise<SearchParams>

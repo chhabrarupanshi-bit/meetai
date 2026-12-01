@@ -27,7 +27,7 @@ const Page = async ({ searchParams }: Props) => {
   });
 
   if (!session) {
-    redirect("/sign-in");
+    redirect("/auth/sign-in");
   }
 
   const queryClient = getQueryClient();

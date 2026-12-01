@@ -17,15 +17,19 @@ interface Props {
 const CallUI = ({ meetingName }: Props) => {
   const call = useCall();
   const [show, setShow] = useState<"lobby" | "call" | "ended">("lobby");
+  const [isJoining, setIsJoining] = useState(false);
 
   const handleJoin = async () => {
-    if (!call) return;
+    if (!call || isJoining) return;
 
+    setIsJoining(true);
     try {
       await call.join();
       setShow("call");
     } catch (error) {
       console.error("Failed to join call:", error);
+    } finally {
+      setIsJoining(false);
     }
   };
 
@@ -33,24 +37,25 @@ const CallUI = ({ meetingName }: Props) => {
     if (!call) return;
 
     try {
-      // Check karein ki call pehle se leave toh nahi ho chuki (CallControls khud leave() chala deta hai)
       if (call.state.callingState !== CallingState.LEFT) {
         await call.leave();
       }
     } catch (error) {
       console.warn("Call already left or failed to leave:", error);
     } finally {
-      // Chahe error aaye ya pehle se left ho, user ko CallEnded screen dikha dein
       setShow("ended");
     }
   };
 
   return (
     <StreamTheme>
-      <div className="flex flex-col items-center justify-center h-screen w-full bg-radial from-sidebar-accent to-sidebar text-white">
-        {show === "lobby" && <CallLobby onJoin={handleJoin} />}
+      <div className="h-screen w-screen overflow-hidden bg-[#020b07] text-white">
+        {show === "lobby" && (
+          <CallLobby onJoin={handleJoin} isJoining={isJoining} />
+        )}
         {show === "call" && (
           <CallActive meetingName={meetingName} onLeave={handleLeave} />
+          
         )}
         {show === "ended" && <CallEnded />}
       </div>

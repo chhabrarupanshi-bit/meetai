@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { LogInIcon, SparklesIcon } from "lucide-react";
+import { Loader2Icon, LogInIcon, SparklesIcon, XIcon } from "lucide-react";
 import {
   DefaultVideoPlaceholder,
   type StreamVideoParticipant,
@@ -15,6 +15,7 @@ import { generatedAvatarUri } from "@/lib/avatar";
 
 interface Props {
   onJoin: () => void;
+  isJoining?: boolean;
 }
 
 const DisabledVideoPreview = () => {
@@ -46,7 +47,7 @@ const AllowBrowserPermissions = () => {
   );
 };
 
-export const CallLobby = ({ onJoin }: Props) => {
+export const CallLobby = ({ onJoin, isJoining = false }: Props) => {
   const { useCameraState, useMicrophoneState } = useCallStateHooks();
 
   const { hasBrowserPermission: hasCameraPermission } = useCameraState();
@@ -54,7 +55,7 @@ export const CallLobby = ({ onJoin }: Props) => {
 
   const hasBrowserMediaPermission = hasCameraPermission && hasMicPermission;
 
-return (
+  return (
     <div className="fixed inset-0 w-screen h-screen overflow-hidden flex items-center justify-center bg-[#03130c] p-4">
       {/* Ambient Emerald & Indigo Background Glows */}
       <div className="pointer-events-none absolute -top-32 -left-32 h-96 w-96 rounded-full bg-emerald-500/25 blur-[120px]" />
@@ -98,19 +99,32 @@ return (
         {/* Cancel & Join Call Buttons */}
         <div className="flex items-center justify-between gap-x-3 w-full pt-3 border-t border-slate-200">
           <Button
-            variant="ghost"
-            className="text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-xl px-5 font-medium"
-            render={<Link href="/meetings" />}
+            nativeButton={false}
+            variant="outline"
+            disabled={isJoining}
+            className="bg-red-50 hover:bg-red-600 text-red-600 hover:text-white border-red-200 hover:border-red-600 rounded-xl px-5 font-semibold shadow-sm transition-all duration-200 cursor-pointer"
+            render={<Link href="/meeting" />}
           >
+            <XIcon className="size-4 mr-1.5" />
             Cancel
           </Button>
 
           <Button
             onClick={onJoin}
-            className="bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white font-semibold px-6 rounded-xl shadow-lg shadow-emerald-500/30 transition-all cursor-pointer"
+            disabled={isJoining}
+            className="bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 disabled:opacity-70 text-white font-semibold px-6 rounded-xl shadow-lg shadow-emerald-500/30 transition-all cursor-pointer"
           >
-            <LogInIcon className="size-4 mr-2" />
-            Join Call
+            {isJoining ? (
+              <>
+                <Loader2Icon className="size-4 mr-2 animate-spin" />
+                Joining...
+              </>
+            ) : (
+              <>
+                <LogInIcon className="size-4 mr-2" />
+                Join Call
+              </>
+            )}
           </Button>
         </div>
       </div>

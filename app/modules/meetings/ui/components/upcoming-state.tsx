@@ -60,6 +60,7 @@ const UpcomingState = ({
         </Button>
 
         <Button
+          nativeButton={false}
           render={<Link href={`/call/${meetingId}`} />}
           variant="default"
           disabled={isCancelling}
